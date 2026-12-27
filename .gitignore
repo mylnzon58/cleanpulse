@@ -1,0 +1,11 @@
+# Rust build artifacts
+core/target/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local runtime/test artifacts
+*.wav
+*.png
+.DS_Store

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+# Use X11/XWayland backend when DISPLAY is present so EWMH Always-On-Top,
+# Sticky, Skip-Taskbar, and frameless ARGB translucency all work as a true desktop gadget.
+if [[ -n "${DISPLAY:-}" ]]; then
+  export GDK_BACKEND=x11
+fi
+exec python3 "$ROOT/ui/app.py" "$@"
